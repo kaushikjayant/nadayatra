@@ -1,4 +1,4 @@
-BASE = "https://kaushikjayant.github.io/nadayatra/"
+BASE = "https://nadayatra.com/"
 HI = dict(
     lang="hi", other="en", root="../", url=BASE + "hi/", switch_url="../", switch_label="English",
     title="नादयात्रा | Nādayātrā — पढ़ाई के दिनों के पन्नों से उतरे गीत",

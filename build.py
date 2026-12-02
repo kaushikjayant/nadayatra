@@ -5,7 +5,7 @@ from content_hi import HI
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 tpl = open(os.path.join(HERE, "template.html"), encoding="utf8").read()
-BASE = "https://kaushikjayant.github.io/nadayatra/"
+BASE = "https://nadayatra.com/"
 
 
 def render(c, out):
