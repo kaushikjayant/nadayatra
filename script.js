@@ -30,7 +30,7 @@ function buildActions(box, key, host) {
   box.textContent = '';
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'playbtn'; b.textContent = L.play;
-  b.addEventListener('click', () => play(host, d.yt));
+  b.addEventListener('click', () => play(host, key));
   box.appendChild(b);
   [['YouTube', 'https://www.youtube.com/watch?v=' + d.yt], ['YouTube Music', d.ytm],
    ['Spotify', d.spotify], ['Amazon Music', d.amazon], ['Apple Music', d.apple]].forEach(([n, u]) => {
@@ -40,20 +40,9 @@ function buildActions(box, key, host) {
   });
 }
 
-/* Inline player: built fresh inside the click, so autoplay is permitted and the video can switch. */
-function play(host, id) {
-  document.querySelectorAll('.player').forEach(p => p.remove());
-  const wrap = document.createElement('div');
-  wrap.className = 'player';
-  const f = document.createElement('iframe');
-  f.title = 'Nādayātrā';
-  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-  f.referrerPolicy = 'strict-origin-when-cross-origin';
-  f.allowFullscreen = true;
-  f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
-  wrap.appendChild(f);
-  host.querySelector('.actions').after(wrap);
-}
+/* The dock player (player.js) plays everything; Play here jumps to the song and turns sound on. */
+const ORDER = { hush: 0, loud: 1, nana: 2 };
+function play(host, key) { window.NYPlay && window.NYPlay(ORDER[key]); }
 
 const nana = document.querySelector('.nana'), ud = document.querySelector('.udaan');
 buildActions(nana.querySelector('.actions'), 'nana', nana);
@@ -69,7 +58,6 @@ function setVersion(v) {
   bgA.classList.toggle('on', !loud); bgB.classList.toggle('on', loud);
   vt.classList.add('fade'); vp.classList.add('fade');
   setTimeout(() => { vt.textContent = L[v].t; vp.textContent = L[v].p; vt.classList.remove('fade'); vp.classList.remove('fade'); }, 400);
-  ud.querySelectorAll('.player').forEach(p => p.remove());
   buildActions(ud.querySelector('.actions'), v, ud);
 }
 slider.addEventListener('input', () => setVersion(slider.value === '1' ? 'loud' : 'hush'));

@@ -100,8 +100,19 @@
   <small>&copy; 2026 Nādayātrā · नादयात्रा</small>
 </footer>
 
-<script>window.NY={play:"▶ Play here",listenOn:"Listen on",hush:{t:"Udaan — the hushed version",p:"Closest to how it first felt: a melody and strings, nothing more. A quiet pilgrim, every note a step taken in the snow."},loud:{t:"Udaan — full throttle",p:"The same song, defiant and full of drums. The snow deepens, the void widens, and still the walker walks."}};</script>
+<aside class="dock" id="dock" aria-label="Nādayātrā player">
+  <button type="button" id="unmute" class="unmute"><span class="ico" aria-hidden="true">🔇</span><span class="lbl">Tap to unmute</span><kbd>or press M</kbd></button>
+  <div class="dockvid"><div id="yt"></div></div>
+  <div class="dockbar">
+    <span class="nowl">Now playing</span><span id="now" class="nowt">Udaan — hushed</span>
+    <button type="button" id="prev" aria-label="Previous song">&#9198;</button>
+    <button type="button" id="next" aria-label="Next song">&#9197;</button>
+  </div>
+</aside>
+
+<script>window.NY={tr:["Udaan — hushed","Udaan — full throttle","Kaise Mile Shanti Van Mein"],unmute:"Tap to unmute",mute:"Mute",play:"▶ Play here",listenOn:"Listen on",hush:{t:"Udaan — the hushed version",p:"Closest to how it first felt: a melody and strings, nothing more. A quiet pilgrim, every note a step taken in the snow."},loud:{t:"Udaan — full throttle",p:"The same song, defiant and full of drums. The snow deepens, the void widens, and still the walker walks."}};</script>
 <script src="cosmos.js"></script>
 <script src="script.js"></script>
+<script src="player.js"></script>
 </body>
 </html>

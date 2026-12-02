@@ -100,8 +100,19 @@
   <small>&copy; 2026 Nādayātrā · नादयात्रा</small>
 </footer>
 
-<script>window.NY={play:"▶ यहीं सुनें",listenOn:"सुनिए",hush:{t:"उड़ान — मौन रूप",p:"जैसा यह आरंभ में था: बस एक धुन और तार। एक शांत यात्री, और हिम पर रखा हर स्वर एक पग।"},loud:{t:"उड़ान — पूर्ण वेग",p:"वही गीत, पर अडिग और ढोल से भरा। हिम गहराता है, शून्य फैलता है, फिर भी यात्री चलता जाता है।"}};</script>
+<aside class="dock" id="dock" aria-label="नादयात्रा वादक">
+  <button type="button" id="unmute" class="unmute"><span class="ico" aria-hidden="true">🔇</span><span class="lbl">ध्वनि चालू करें</span><kbd>या M दबाएँ</kbd></button>
+  <div class="dockvid"><div id="yt"></div></div>
+  <div class="dockbar">
+    <span class="nowl">अभी बज रहा है</span><span id="now" class="nowt">उड़ान — मौन रूप</span>
+    <button type="button" id="prev" aria-label="पिछला गीत">&#9198;</button>
+    <button type="button" id="next" aria-label="अगला गीत">&#9197;</button>
+  </div>
+</aside>
+
+<script>window.NY={tr:["उड़ान — मौन रूप","उड़ान — पूर्ण वेग","कैसे मिले शांति वन में"],unmute:"ध्वनि चालू करें",mute:"मौन करें",play:"▶ यहीं सुनें",listenOn:"सुनिए",hush:{t:"उड़ान — मौन रूप",p:"जैसा यह आरंभ में था: बस एक धुन और तार। एक शांत यात्री, और हिम पर रखा हर स्वर एक पग।"},loud:{t:"उड़ान — पूर्ण वेग",p:"वही गीत, पर अडिग और ढोल से भरा। हिम गहराता है, शून्य फैलता है, फिर भी यात्री चलता जाता है।"}};</script>
 <script src="../cosmos.js"></script>
 <script src="../script.js"></script>
+<script src="../player.js"></script>
 </body>
 </html>

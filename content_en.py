@@ -54,5 +54,7 @@ EN = dict(
     listen_p="Which Udaan speaks to you more, the hushed one or the full throttle? Tell me in the comments.",
     foot1="Thank you for being here while these songs are still new.",
     foot2="YouTube channel",
+    unmute="Tap to unmute", mute="Mute", hint="or press M", now="Now playing", prevl="Previous song", nextl="Next song", dock_label="Nādayātrā player",
+    t1="Udaan — hushed", t2="Udaan — full throttle", t3="Kaise Mile Shanti Van Mein",
     play="▶ Play here", listen_on="Listen on",
 )
