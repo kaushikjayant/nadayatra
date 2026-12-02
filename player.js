@@ -1,9 +1,10 @@
 /* Dock player: starts muted (browsers only allow muted autoplay), queues all three songs, loops.
+   The queue is our own list of video IDs, so each button always plays exactly the song it names.
    Unmute: the big button, or the M key. */
 (function () {
   const L = window.NY;
   const IDS = ['2YXAHXmHIa0', 'F_oEzKsHDZM', 'CIBJUoaF77k']; // hushed Udaan, full throttle, bhajan
-  let player, idx = 0, ready = false, wantSound = false, muted = true;  // we track mute ourselves: isMuted() lags
+  let player, idx = 0, ready = false, muted = true;
   const dock = document.getElementById('dock'), btn = document.getElementById('unmute');
   const ico = btn.querySelector('.ico'), lbl = btn.querySelector('.lbl'), now = document.getElementById('now');
 
@@ -13,20 +14,22 @@
     lbl.textContent = muted ? L.unmute : L.mute;
     now.textContent = L.tr[idx] || '';
   }
-  function apply() { if (muted) player.mute(); else { player.unMute(); player.setVolume(80); } }
-  function toggle() {
-    if (!ready) { wantSound = !wantSound; muted = !wantSound; paint(); return; }
-    muted = !muted; apply(); if (!muted) player.playVideo(); paint();
+  function apply() { if (!ready) return; if (muted) player.mute(); else { player.unMute(); player.setVolume(80); } }
+  function go(i) {
+    idx = (i + IDS.length) % IDS.length;
+    if (ready) { player.loadVideoById(IDS[idx]); apply(); }
+    paint();
   }
-  window.NYPlay = function (i) {          // used by the "Play here" buttons
-    idx = i; muted = false;
-    if (!ready) { wantSound = true; paint(); return; }
-    player.playVideoAt(i); apply(); paint();
-    dock.classList.add('open');
-  };
+  function toggle() {
+    muted = !muted; apply();
+    if (ready && !muted) player.playVideo();
+    paint();
+  }
+  window.NYPlay = function (i) { muted = false; go(i); dock.classList.add('open'); };
+  window.NYNow = () => ready && player.getVideoData ? player.getVideoData().video_id : null;
   btn.addEventListener('click', toggle);
-  document.getElementById('prev').addEventListener('click', () => ready && player.previousVideo());
-  document.getElementById('next').addEventListener('click', () => ready && player.nextVideo());
+  document.getElementById('prev').addEventListener('click', () => go(idx - 1));
+  document.getElementById('next').addEventListener('click', () => go(idx + 1));
   document.addEventListener('keydown', e => {
     if (e.key.toLowerCase() !== 'm' || e.ctrlKey || e.metaKey || e.altKey) return;
     const t = e.target && e.target.tagName;
@@ -36,21 +39,13 @@
 
   window.onYouTubeIframeAPIReady = function () {
     player = new YT.Player('yt', {
-      width: '100%', height: '100%',
-      playerVars: { autoplay: 1, mute: 1, playsinline: 1, rel: 0, controls: 1, modestbranding: 1,
-                    playlist: IDS.slice(1).join(','), loop: 1 },
-      videoId: IDS[0],
+      width: '100%', height: '100%', videoId: IDS[idx],
+      playerVars: { autoplay: 1, mute: 1, playsinline: 1, rel: 0, controls: 1, modestbranding: 1 },
       events: {
-        onReady: e => {
-          ready = true; e.target.mute(); e.target.playVideo();
-          if (wantSound) muted = false;
-          apply();
-          paint();
-        },
+        onReady: e => { ready = true; apply(); e.target.playVideo(); if (idx !== IDS.indexOf(e.target.getVideoData().video_id)) go(idx); paint(); },
         onStateChange: e => {
-          if (e.data === YT.PlayerState.PLAYING) { idx = player.getPlaylistIndex(); apply(); paint(); }
-          // browsers can block muted autoplay in background tabs; try again when it stalls
-          if (e.data === YT.PlayerState.UNSTARTED || e.data === YT.PlayerState.CUED) setTimeout(() => ready && player.playVideo(), 600);
+          if (e.data === YT.PlayerState.PLAYING) { apply(); paint(); }
+          if (e.data === YT.PlayerState.ENDED) go(idx + 1);      // queue: next song, loops after the last
         }
       }
     });
