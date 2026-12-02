@@ -1,5 +1,5 @@
-/* Links come from each YouTube video description.
-   Amazon Music for the hushed Udaan is the artist page: its description still had a placeholder. */
+/* Links come from each YouTube video description. Amazon album links were verified on the artist page
+   (the Full Throttle description pointed at the plain Udaan album, so the correct one is used here). */
 const SONGS = {
   nana: {
     yt: 'CIBJUoaF77k',
@@ -12,14 +12,14 @@ const SONGS = {
     yt: '2YXAHXmHIa0',
     ytm: 'https://music.youtube.com/watch?v=P2mB4uzcIAQ',
     spotify: 'https://open.spotify.com/track/3tBfOMcPcjL8ZWbbV54MiB',
-    amazon: 'https://music.amazon.co.uk/artists/B0HR9XR29D/n%C4%81day%C4%81tr%C4%81',
+    amazon: 'https://music.amazon.com/albums/B0HRTHQ4S2',
     apple: 'https://music.apple.com/us/album/udaan/6835326348?i=6835326349'
   },
   loud: {
     yt: 'F_oEzKsHDZM',
     ytm: 'https://music.youtube.com/watch?v=_PxtMRIJAqo',
     spotify: 'https://open.spotify.com/track/66Pxz2jC8FMEX3iOt36QcA',
-    amazon: 'https://music.amazon.com/albums/B0HRTHQ4S2?trackAsin=B0HS3MSY6F&do=play',
+    amazon: 'https://music.amazon.com/albums/B0HS3KBD77',
     apple: 'https://music.apple.com/us/album/udaan-full-throttle/6836322901?i=6836322907'
   }
 };
