@@ -3,107 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nādayātrā | नादयात्रा — A Journey of Sound</title>
-<meta name="description" content="Nādayātrā (नादयात्रा) — old melodies reborn. Kaise Mile Shanti Van Mein, Udaan Full Throttle & Acoustic.">
+<title>Nādayātrā | नादयात्रा — songs from a college notebook</title>
+<meta name="description" content="Songs written in a college notebook, and one left behind by my Nana Ji. Nādayātrā is where they are finally sung.">
+<meta name="theme-color" content="#05060f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://kaushikjayant.github.io/nadayatra/">
+<link rel="alternate" hreflang="en" href="https://kaushikjayant.github.io/nadayatra/">
+<link rel="alternate" hreflang="hi" href="https://kaushikjayant.github.io/nadayatra/hi/">
+<link rel="alternate" hreflang="x-default" href="https://kaushikjayant.github.io/nadayatra/">
+<meta property="og:title" content="Nādayātrā | नादयात्रा — songs from a college notebook">
+<meta property="og:description" content="Songs written in a college notebook, and one left behind by my Nana Ji. Nādayātrā is where they are finally sung.">
+<meta property="og:image" content="https://kaushikjayant.github.io/nadayatra/assets/lantern.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&family=Kalam:wght@300;400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Tiro+Devanagari+Hindi:ital@0;1&family=Noto+Serif+Devanagari:wght@300;400;500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<canvas id="sky"></canvas>
+<body class="lang-en">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
 
 <header class="nav">
-  <a href="#top" class="logo">नाद<span>यात्रा</span></a>
+  <a href="#top" class="logo"><span class="deva">नादयात्रा</span></a>
   <nav>
+    <a href="#letter">Why</a>
     <a href="#songs">Songs</a>
-    <a href="#story">Story</a>
-    <a href="#gallery">Gallery</a>
+    <a href="#questions">Questions</a>
     <a href="#listen">Listen</a>
-    <button id="lang" aria-label="Toggle language">हिन्दी / EN</button>
+    <a class="switch" href="hi/" hreflang="hi" lang="hi">हिन्दी</a>
   </nav>
 </header>
 
 <section class="hero" id="top">
-  <div class="herobg"></div>
-  <div class="om">ॐ</div>
-  <h1 class="deva">नादयात्रा</h1>
-  <h2 class="latin">Nādayātrā</h2>
-  <p class="tag" data-en="a journey of sound · old melodies, born again" data-hi="सुरों का सफ़र · पुरानी धुनें, नए रंग में">a journey of sound · old melodies, born again</p>
-  <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <a href="#songs" class="cta" data-en="Begin the Journey" data-hi="यात्रा आरंभ करें">Begin the Journey</a>
+  <div class="bleed" style="--img:url(assets/storm.jpg)"></div>
+  <p class="kicker">Antaryatra · the inward walk</p>
+  <h1><span class="deva">नादयात्रा</span><span class="latin">Nādayātrā</span></h1>
+  <p class="tagline">Songs from a college notebook.<br>One from my Nana Ji.<br><em>All of them, finally sung.</em></p>
+  <a class="scroll" href="#letter"><span>scroll gently</span><i></i></a>
 </section>
 
-<section class="story" id="story">
-  <div class="card">
-    <p class="deva big">“एक पुरानी धुन, एक पुराना गिटार, और लौट आने की चाह।”</p>
-    <p data-en="Welcome to Nādayātrā — a personal passion project born out of a simple wish to pick up my guitar again, reconnect with my love for music, and bring old melodies back to life. Some of these songs have lived in notebooks and memories since my college days, while others carry deep family roots."
-       data-hi="नादयात्रा में आपका स्वागत है — यह एक व्यक्तिगत जुनून है, जो फिर से गिटार थामने, संगीत से जुड़ने और पुरानी धुनों को नया जीवन देने की सरल इच्छा से जन्मा। कुछ गीत कॉलेज के दिनों से डायरियों और यादों में बसे हैं, तो कुछ में परिवार की गहरी जड़ें हैं।">Welcome to Nādayātrā — a personal passion project born out of a simple wish to pick up my guitar again, reconnect with my love for music, and bring old melodies back to life. Some of these songs have lived in notebooks and memories since my college days, while others carry deep family roots.</p>
-  </div>
+<section class="letter" id="letter">
+  <div class="bleed soft" style="--img:url(assets/camp.jpg)"></div>
+  <h2 class="rv">A note, before the music</h2>
+  <div class="prose rv"><p>For a long time I did not play. Life filled up the way rooms do — slowly, and then all at once. The guitar stayed in its corner. The songs stayed in notebooks from my college years, folded and half forgotten.</p><p>One evening I picked it up again. The strings were out of tune, and so was I. But the old melodies were still there, waiting, the way a house waits for someone to come home and switch on a light.</p><p><strong>Nādayātrā is that homecoming.</strong> It is not a comeback and it is not a brand. It is one person, one guitar, and songs that were never sung to anyone.</p><p>Three are here. Two are mine, written when I was young enough to believe the night sky was listening. One belongs to my Nana Ji, Pt. Bishen Chand Bhardwaj. He wrote it in words; I could only lend it a voice. I sing it as his grandson, hoping his words travel a little further.</p><p>If a song here reaches you at the right hour, it was meant for you too.</p></div>
 </section>
 
 <section class="songs" id="songs">
-  <h3 class="sec"><span class="deva">गीत</span> · <span class="latin">The First Three</span></h3>
-
-  <article class="song s1" data-yt="CIBJUoaF77k">
-    <div class="art"><span class="deva">शान्ति<br>वन</span><em>01</em></div>
-    <div class="body">
-      <h4 class="deva">कैसे मिले शान्ति वन में</h4>
-      <h5 class="latin">Kaise Mile Shanti Van Mein</h5>
-      <p class="tagline" data-en="🎬 A timeless bhajan · short animated film" data-hi="🎬 एक कालजयी भजन · लघु एनिमेटेड फ़िल्म">🎬 A timeless bhajan · short animated film</p>
-      <p data-en="Written by my Nana Ji, Pt. Bishen Chand Bhardwaj. I recorded the vocals and acoustic guitar, digitally remastered the audio, and created a short animated movie to bring its story to life visually."
-         data-hi="मेरे नाना जी, पं. बिशन चंद भारद्वाज द्वारा रचित। मैंने स्वर और अकूस्टिक गिटार रिकॉर्ड किया, ऑडियो को डिजिटल रूप से रीमास्टर किया, और इसकी कथा को दृश्य रूप देने के लिए एक लघु एनिमेटेड फ़िल्म बनाई।">Written by my Nana Ji, Pt. Bishen Chand Bhardwaj. I recorded the vocals and acoustic guitar, digitally remastered the audio, and created a short animated movie to bring its story to life visually.</p>
-      <div class="links"></div>
-    </div>
+  <article class="nana rv" data-yt="CIBJUoaF77k" data-song="nana">
+    <div class="bleed" style="--img:url(assets/shanti.jpg)"></div>
+    <p class="kicker">Song one · a bhajan</p>
+    <h2>Kaise Mile Shanti Van Mein</h2>
+    <p class="sub">How is peace found in the forest of peace?</p>
+    <p class="text">Written by my Nana Ji, Pt. Bishen Chand Bhardwaj. I recorded the voice and guitar, remastered the sound, and made a short animated film so that its story could be seen as well as heard. It is the song in this collection that is not mine, and the one I hold most carefully.</p>
+    <div class="actions"></div>
   </article>
 
-  <article class="song s2 flip" data-yt="F_oEzKsHDZM">
-    <div class="art"><span class="deva">उड़ान</span><em>02</em></div>
-    <div class="body">
-      <h4 class="deva">उड़ान <small>(फुल थ्रॉटल)</small></h4>
-      <h5 class="latin">Udaan (Full Throttle)</h5>
-      <p class="tagline" data-en="🎸 Original · college archives, rebuilt" data-hi="🎸 मौलिक रचना · कॉलेज के पन्नों से">🎸 Original · college archives, rebuilt</p>
-      <p data-en="An original song I wrote and composed back in college — dug out of the archives, rebuilt, and digitally enhanced into a full-energy production."
-         data-hi="कॉलेज के दिनों में लिखा और संगीतबद्ध किया मेरा अपना गीत — पुराने पन्नों से निकालकर, नए सिरे से रचकर, पूरे जोश वाले प्रोडक्शन में ढाला गया।">An original song I wrote and composed back in college — dug out of the archives, rebuilt, and digitally enhanced into a full-energy production.</p>
-      <div class="links"></div>
+  <article class="udaan rv" id="udaan" data-song="udaan">
+    <div class="bleed a on" style="--img:url(assets/ridge.jpg)"></div>
+    <div class="bleed b" style="--img:url(assets/lantern.jpg)"></div>
+    <p class="kicker">Songs two and three · written in college</p>
+    <h2>Udaan</h2>
+    <p class="sub">One song. Two temperaments.</p>
+    <p class="text">I wrote this in college, and it sat in the archive for years. Then I rebuilt it. Turn the dial and hear the same walk taken in two ways.</p>
+    <div class="dial" role="group" aria-label="Choose a version of Udaan">
+      <button type="button" class="pole on" data-v="hush">Hush</button>
+      <input type="range" min="0" max="1" step="1" value="0" id="slider" aria-label="Choose a version of Udaan">
+      <button type="button" class="pole" data-v="loud">Full throttle</button>
     </div>
-  </article>
-
-  <article class="song s3" data-yt="2YXAHXmHIa0">
-    <div class="art"><span class="deva">उड़ान<br>अकूस्टिक</span><em>03</em></div>
-    <div class="body">
-      <h4 class="deva">उड़ान <small>(अकूस्टिक)</small></h4>
-      <h5 class="latin">Udaan (Acoustic Version)</h5>
-      <p class="tagline" data-en="🎶 Unplugged · just a melody and strings" data-hi="🎶 अनप्लग्ड · बस धुन और तार">🎶 Unplugged · just a melody and strings</p>
-      <p data-en="The stripped-back, unplugged version of the same college track, closer to how it originally felt when it was just a melody and strings."
-         data-hi="उसी कॉलेज वाले गीत का सादा, अनप्लग्ड रूप — जैसा वह शुरुआत में था, बस एक धुन और गिटार के तार।">The stripped-back, unplugged version of the same college track, closer to how it originally felt when it was just a melody and strings.</p>
-      <div class="links"></div>
-    </div>
+    <h3 id="vt">Udaan — the hushed version</h3>
+    <p class="text" id="vp">Closest to how it first felt: a melody and strings, nothing more. A quiet pilgrim, every note a step taken in the snow.</p>
+    <div class="actions"></div>
   </article>
 </section>
 
-<section class="gallery" id="gallery">
-  <h3 class="sec"><span class="deva">अंतर्यात्रा</span> · <span class="latin">Antaryatra — the inner journey</span></h3>
-  <div class="shots">
-    <figure class="shot"><img src="assets/storm.jpg" alt="A lone walker in a snowstorm" loading="lazy"><figcaption class="deva">हिम गहराता है, फिर भी मैं चलता हूँ</figcaption></figure>
-    <figure class="shot"><img src="assets/lantern.jpg" alt="Lantern in the Himalayan night" loading="lazy"><figcaption class="deva">सबसे लंबी रात भी प्रभात की ओर मुड़ती है</figcaption></figure>
-    <figure class="shot"><img src="assets/ridge.jpg" alt="Figure on a glowing ridge" loading="lazy"><figcaption class="deva">अगला पग उठाने का साहस</figcaption></figure>
-    <figure class="shot"><img src="assets/camp.jpg" alt="Tent beneath a moonlit peak" loading="lazy"><figcaption class="deva">शून्य के बीच, एक दीप</figcaption></figure>
-  </div>
+<section class="questions" id="questions">
+  <div class="bleed soft" style="--img:url(assets/lantern.jpg)"></div>
+  <h2 class="rv">What the songs keep asking</h2>
+  <p class="sub rv">Lines from the songs. Nobody has answered them yet.</p>
+  <ul class="qs"><li class="q">Are we but dust, dreaming of the infinite?</li><li class="q">Even the longest night turns toward dawn.</li><li class="q">When no star shows the way, what is the next step?</li><li class="q">How is peace found, even in a forest made for peace?</li></ul>
+</section>
+
+<section class="facts" id="facts">
+  <h2 class="rv">The project, in small facts</h2>
+  <div class="nums"><div class="n rv"><b>3</b><span>songs, so far</span></div><div class="n rv"><b>1</b><span>guitar, brought out of its corner</span></div><div class="n rv"><b>1</b><span>voice, a little rusty</span></div><div class="n rv"><b>1</b><span>grandfather's pen</span></div></div>
+  <ul class="dl rv"><li><b>Voice and guitar</b> on every song are mine.</li><li><b>Kaise Mile Shanti Van Mein</b> was remastered digitally and given a short animated film.</li><li><b>Udaan</b> was written and composed in college, then rebuilt twice: once loud, once quiet.</li><li><b>Antaryatra</b> is the name of this first collection: the walk inward.</li></ul>
 </section>
 
 <section class="listen" id="listen">
-  <h3 class="sec"><span class="deva">सुनें</span> · <span class="latin">Put on your headphones</span></h3>
-  <div class="frame"></div>
-  <p class="ask" data-en="Which version of Udaan speaks to you more — Full Throttle or Acoustic? Tell me in the comments." data-hi="उड़ान का कौन-सा रूप आपके दिल को छूता है — फुल थ्रॉटल या अकूस्टिक? कमेंट में बताइए।">Which version of Udaan speaks to you more — Full Throttle or Acoustic? Tell me in the comments.</p>
+  <h2 class="rv">Put on your headphones</h2>
+  <p class="ask rv">Which Udaan speaks to you more, the hushed one or the full throttle? Tell me in the comments.</p>
+  <p class="rv"><a class="chan" href="https://www.youtube.com/@N%C4%81day%C4%81tr%C4%81" target="_blank" rel="noopener">YouTube channel &rarr;</a></p>
 </section>
 
 <footer>
-  <p class="deva">धन्यवाद, इस नई शुरुआत में साथ होने के लिए 🙏</p>
-  <p data-en="Thank you for being here at the very beginning of this chapter." data-hi="इस अध्याय की शुरुआत में साथ होने के लिए धन्यवाद।">Thank you for being here at the very beginning of this chapter.</p>
-  <small>© 2026 Nādayātrā</small>
-  <p><a class="chan" href="https://www.youtube.com/@N%C4%81day%C4%81tr%C4%81" target="_blank" rel="noopener">▶ YouTube Channel · नादयात्रा</a></p>
+  <p>Thank you for being here while these songs are still new.</p>
+  <small>&copy; 2026 Nādayātrā · नादयात्रा</small>
 </footer>
+
+<script>window.NY={play:"▶ Play here",listenOn:"Listen on",hush:{t:"Udaan — the hushed version",p:"Closest to how it first felt: a melody and strings, nothing more. A quiet pilgrim, every note a step taken in the snow."},loud:{t:"Udaan — full throttle",p:"The same song, defiant and full of drums. The snow deepens, the void widens, and still the walker walks."}};</script>
+<script src="cosmos.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

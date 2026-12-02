@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<meta name="theme-color" content="#05060f">
+<link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="{{url}}">
+<link rel="alternate" hreflang="en" href="{{base}}">
+<link rel="alternate" hreflang="hi" href="{{base}}hi/">
+<link rel="alternate" hreflang="x-default" href="{{base}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:image" content="{{base}}assets/lantern.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Tiro+Devanagari+Hindi:ital@0;1&family=Noto+Serif+Devanagari:wght@300;400;500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{root}}style.css">
+</head>
+<body class="lang-{{lang}}">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="#top" class="logo"><span class="deva">नादयात्रा</span></a>
+  <nav>
+    <a href="#letter">{{nav_letter}}</a>
+    <a href="#songs">{{nav_songs}}</a>
+    <a href="#questions">{{nav_questions}}</a>
+    <a href="#listen">{{nav_listen}}</a>
+    <a class="switch" href="{{switch_url}}" hreflang="{{other}}" lang="{{other}}">{{switch_label}}</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="bleed" style="--img:url({{root}}assets/storm.jpg)"></div>
+  <p class="kicker">{{kicker}}</p>
+  <h1><span class="deva">नादयात्रा</span><span class="latin">Nādayātrā</span></h1>
+  <p class="tagline">{{tagline}}</p>
+  <a class="scroll" href="#letter"><span>{{scroll}}</span><i></i></a>
+</section>
+
+<section class="letter" id="letter">
+  <div class="bleed soft" style="--img:url({{root}}assets/camp.jpg)"></div>
+  <h2 class="rv">{{letter_h}}</h2>
+  <div class="prose rv">{{letter}}</div>
+</section>
+
+<section class="songs" id="songs">
+  <article class="nana rv" data-yt="CIBJUoaF77k" data-song="nana">
+    <div class="bleed" style="--img:url({{root}}assets/shanti.jpg)"></div>
+    <p class="kicker">{{nana_kicker}}</p>
+    <h2>{{nana_t}}</h2>
+    <p class="sub">{{nana_sub}}</p>
+    <p class="text">{{nana_p}}</p>
+    <div class="actions"></div>
+  </article>
+
+  <article class="udaan rv" id="udaan" data-song="udaan">
+    <div class="bleed a on" style="--img:url({{root}}assets/ridge.jpg)"></div>
+    <div class="bleed b" style="--img:url({{root}}assets/lantern.jpg)"></div>
+    <p class="kicker">{{udaan_kicker}}</p>
+    <h2>{{udaan_h}}</h2>
+    <p class="sub">{{udaan_sub}}</p>
+    <p class="text">{{udaan_p}}</p>
+    <div class="dial" role="group" aria-label="{{dial_label}}">
+      <button type="button" class="pole on" data-v="hush">{{hush}}</button>
+      <input type="range" min="0" max="1" step="1" value="0" id="slider" aria-label="{{dial_label}}">
+      <button type="button" class="pole" data-v="loud">{{loud}}</button>
+    </div>
+    <h3 id="vt">{{hush_t}}</h3>
+    <p class="text" id="vp">{{hush_p}}</p>
+    <div class="actions"></div>
+  </article>
+</section>
+
+<section class="questions" id="questions">
+  <div class="bleed soft" style="--img:url({{root}}assets/lantern.jpg)"></div>
+  <h2 class="rv">{{q_h}}</h2>
+  <p class="sub rv">{{q_sub}}</p>
+  <ul class="qs">{{qs}}</ul>
+</section>
+
+<section class="facts" id="facts">
+  <h2 class="rv">{{d_h}}</h2>
+  <div class="nums">{{facts}}</div>
+  <ul class="dl rv">{{dl}}</ul>
+</section>
+
+<section class="listen" id="listen">
+  <h2 class="rv">{{listen_h}}</h2>
+  <p class="ask rv">{{listen_p}}</p>
+  <p class="rv"><a class="chan" href="https://www.youtube.com/@N%C4%81day%C4%81tr%C4%81" target="_blank" rel="noopener">{{foot2}} &rarr;</a></p>
+</section>
+
+<footer>
+  <p>{{foot1}}</p>
+  <small>&copy; 2026 Nādayātrā · नादयात्रा</small>
+</footer>
+
+<script>window.NY={play:"{{play}}",listenOn:"{{listen_on}}",hush:{t:"{{hush_t}}",p:"{{hush_p}}"},loud:{t:"{{loud_t}}",p:"{{loud_p}}"}};</script>
+<script src="{{root}}cosmos.js"></script>
+<script src="{{root}}script.js"></script>
+</body>
+</html>
