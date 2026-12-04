@@ -4,7 +4,7 @@ const SONGS = {
   nana: {
     yt: 'CIBJUoaF77k',
     ytm: 'https://music.youtube.com/watch?v=3BHEMmHBTVQ',
-    spotify: 'https://social.tunecore.com/linkShare?linkid=kPsGdILI0BuJH1zllgNofA',
+    spotify: 'https://open.spotify.com/track/0336hjuHhuhuyDqRhrSu7C',
     amazon: 'https://music.amazon.com/albums/B0HR9K9X6Q',
     apple: 'https://music.apple.com/us/album/kaise-mile-shanti-van-mein/6833503866'
   },
@@ -68,4 +68,11 @@ buildActions(ud.querySelector('.actions'), 'hush', ud);
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
 }), { threshold: .25 });
-document.querySelectorAll('.rv,.q').forEach(e => io.observe(e));
+document.querySelectorAll('.rv,.qa').forEach(e => io.observe(e));
+
+
+/* Lyrics tabs */
+document.querySelectorAll('.ltab').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.ltab').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.lbody').forEach((el, i) => el.classList.toggle('on', i === +b.dataset.l));
+}));

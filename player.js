@@ -16,7 +16,7 @@
   }
   function apply() { if (!ready) return; if (muted) player.mute(); else { player.unMute(); player.setVolume(80); } }
   function go(i) {
-    idx = (i + IDS.length) % IDS.length;
+    idx = (i + IDS.length) % IDS.length; lastLine = -1; veil.classList.remove('show');
     if (ready) { player.loadVideoById(IDS[idx]); apply(); }
     paint();
   }
@@ -35,6 +35,36 @@
     const t = e.target && e.target.tagName;
     if (t === 'INPUT' && e.target.type !== 'range' || t === 'TEXTAREA') return;
     e.preventDefault(); toggle();
+  });
+
+
+  /* Lyric veil: lines drift in and out over the page while a song plays.
+     No timestamps exist, so lines are paced evenly across the song's real length (a gentle drift, not karaoke). */
+  const veil = document.getElementById('veil'), vline = document.getElementById('veil-line'), lt = document.getElementById('lyrtoggle');
+  const SONGKEY = ['udaan', 'udaan', 'nana'];            // hushed, full throttle, bhajan
+  let lyrOn = true, lastLine = -1;
+  function linesFor(i) {
+    const out = []; (L.LYR[SONGKEY[i]] || []).forEach(st => st.forEach(l => { if (out[out.length - 1] !== l || SONGKEY[i] === 'nana') out.push(l); }));
+    return out;
+  }
+  function tick() {
+    if (!ready || !lyrOn || muted && false) return;
+    let st = -1; try { st = player.getPlayerState(); } catch (e) {}
+    if (st !== 1) { veil.classList.remove('show'); return; }
+    const dur = player.getDuration(), cur = player.getCurrentTime(), ls = linesFor(idx);
+    if (!dur || !ls.length) return;
+    const lead = Math.min(14, dur * .06), span = dur - lead - 8;       // skip the instrumental intro and outro
+    const k = Math.floor(((cur - lead) / span) * ls.length);
+    if (k < 0 || k >= ls.length) { veil.classList.remove('show'); lastLine = -1; return; }
+    if (k !== lastLine) {
+      lastLine = k; veil.classList.remove('show');
+      setTimeout(() => { vline.textContent = ls[k]; veil.classList.add('show'); }, 450);
+    }
+  }
+  setInterval(tick, 500);
+  lt.addEventListener('click', () => {
+    lyrOn = !lyrOn; lt.classList.toggle('on', lyrOn); lt.setAttribute('aria-pressed', lyrOn);
+    lt.title = lyrOn ? L.lyrOn : L.lyrOff; if (!lyrOn) veil.classList.remove('show'); lastLine = -1;
   });
 
   window.onYouTubeIframeAPIReady = function () {

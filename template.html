@@ -29,6 +29,7 @@
     <a href="#letter">{{nav_letter}}</a>
     <a href="#songs">{{nav_songs}}</a>
     <a href="#questions">{{nav_questions}}</a>
+    <a href="#lyrics">{{lyr_h}}</a>
     <a href="#listen">{{nav_listen}}</a>
     <a class="switch" href="{{switch_url}}" hreflang="{{other}}" lang="{{other}}">{{switch_label}}</a>
   </nav>
@@ -89,6 +90,14 @@
   <ul class="dl rv">{{dl}}</ul>
 </section>
 
+<section class="lyrics" id="lyrics">
+  <h2 class="rv">{{lyr_h}}</h2>
+  <p class="sub rv">{{lyr_sub}}</p>
+  <div class="ltabs rv">{{lyr_tab_html}}</div>
+  <div class="lbody on" id="l0">{{lyr_udaan}}</div>
+  <div class="lbody" id="l1">{{lyr_nana}}</div>
+</section>
+
 <section class="listen" id="listen">
   <h2 class="rv">{{listen_h}}</h2>
   <p class="ask rv">{{listen_p}}</p>
@@ -100,17 +109,20 @@
   <small>&copy; 2026 Nādayātrā · नादयात्रा</small>
 </footer>
 
+<div class="lyric-veil" id="veil" aria-live="polite"><p id="veil-line"></p></div>
+
 <aside class="dock" id="dock" aria-label="{{dock_label}}">
   <button type="button" id="unmute" class="unmute"><span class="ico" aria-hidden="true">🔇</span><span class="lbl">{{unmute}}</span><kbd>{{hint}}</kbd></button>
   <div class="dockvid"><div id="yt"></div></div>
   <div class="dockbar">
     <span class="nowl">{{now}}</span><span id="now" class="nowt">{{t1}}</span>
+    <button type="button" id="lyrtoggle" class="lt on" aria-pressed="true" title="{{lyr_on}}">अ</button>
     <button type="button" id="prev" aria-label="{{prevl}}">&#9198;</button>
     <button type="button" id="next" aria-label="{{nextl}}">&#9197;</button>
   </div>
 </aside>
 
-<script>window.NY={tr:["{{t1}}","{{t2}}","{{t3}}"],unmute:"{{unmute}}",mute:"{{mute}}",play:"{{play}}",listenOn:"{{listen_on}}",hush:{t:"{{hush_t}}",p:"{{hush_p}}"},loud:{t:"{{loud_t}}",p:"{{loud_p}}"}};</script>
+<script>window.NY={lyrOn:"{{lyr_on}}",lyrOff:"{{lyr_off}}",LYR:{{lyr_json}},tr:["{{t1}}","{{t2}}","{{t3}}"],unmute:"{{unmute}}",mute:"{{mute}}",play:"{{play}}",listenOn:"{{listen_on}}",hush:{t:"{{hush_t}}",p:"{{hush_p}}"},loud:{t:"{{loud_t}}",p:"{{loud_p}}"}};</script>
 <script src="{{root}}cosmos.js"></script>
 <script src="{{root}}script.js"></script>
 <script src="{{root}}player.js"></script>

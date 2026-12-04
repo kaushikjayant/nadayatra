@@ -127,3 +127,30 @@ body.lang-hi .nowl{text-transform:none;letter-spacing:0;font-size:.8rem}
 .dockbar button{background:none;border:0;color:var(--silver);cursor:pointer;font-size:1rem;padding:2px 6px}
 .dockbar button:hover{color:var(--gold)}
 @media(max-width:700px){.dock{right:10px;bottom:10px;width:calc(100vw - 20px)}.dockvid{max-height:0;margin:0;aspect-ratio:auto}.dock.open .dockvid{max-height:none;aspect-ratio:16/9;margin-top:10px}}
+
+/* questions: question + reflection */
+.qs{max-width:40em}
+.qa{margin:0 0 110px;opacity:0;filter:blur(8px);transform:translateY(20px);transition:opacity 1.8s,filter 1.8s,transform 1.8s}
+.qa.in{opacity:1;filter:none;transform:none}
+.qa .q{opacity:1;filter:none;transform:none;margin:0 0 22px}
+.qr{font-size:1.05rem;color:var(--mist);max-width:32em;margin:0 auto;line-height:1.95}
+body.lang-hi .qr{font-size:1.02rem}
+
+/* lyrics section */
+.lyrics{padding:130px 6vw;text-align:center}
+.ltabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:30px 0 50px}
+.ltab{font:inherit;font-size:.9rem;letter-spacing:.08em;color:var(--mist);background:none;border:1px solid rgba(217,220,239,.25);padding:8px 22px;border-radius:30px;cursor:pointer;transition:.3s}
+.ltab.on,.ltab:hover{color:var(--gold);border-color:var(--gold)}
+.lbody{display:none;max-width:30em;margin:auto}
+.lbody.on{display:block;animation:rise .9s}
+.st{font-family:'Tiro Devanagari Hindi','Noto Serif Devanagari',serif;font-size:1.3rem;line-height:2.1;color:var(--silver);margin-bottom:2.2em}
+
+/* lyric overlay */
+.lyric-veil{position:fixed;left:0;right:0;bottom:14vh;z-index:15;pointer-events:none;text-align:center;padding:0 6vw}
+.lyric-veil p{display:inline-block;font-family:'Tiro Devanagari Hindi','Noto Serif Devanagari',serif;font-size:clamp(1.5rem,4.2vw,2.8rem);line-height:1.6;color:#fff;
+  text-shadow:0 0 18px rgba(160,170,255,.9),0 0 50px rgba(232,201,135,.55),0 2px 30px rgba(0,0,0,.9);
+  opacity:0;filter:blur(14px);letter-spacing:.08em;transform:translateY(16px) scale(.97);transition:opacity 1.6s,filter 1.6s,transform 2.6s,letter-spacing 2.6s}
+.lyric-veil.show p{opacity:.95;filter:blur(0);transform:none;letter-spacing:.02em}
+.dockbar .lt{font-family:'Tiro Devanagari Hindi',serif;font-size:1.05rem;border:1px solid rgba(217,220,239,.3);border-radius:50%;width:28px;height:28px;padding:0;line-height:1;opacity:.55}
+.dockbar .lt.on{opacity:1;color:var(--gold);border-color:var(--gold)}
+@media(prefers-reduced-motion:reduce){.qa,.lyric-veil p{opacity:1;filter:none;transform:none}.lyric-veil:not(.show) p{opacity:0}}
