@@ -53,12 +53,19 @@
     if (st !== 1) { veil.classList.remove('show'); return; }
     const dur = player.getDuration(), cur = player.getCurrentTime(), ls = linesFor(idx);
     if (!dur || !ls.length) return;
-    const lead = Math.min(14, dur * .06), span = dur - lead - 8;       // skip the instrumental intro and outro
+    const lead = Math.min(6, dur * .03), span = dur - lead - 6;       // skip the instrumental intro and outro
     const k = Math.floor(((cur - lead) / span) * ls.length);
     if (k < 0 || k >= ls.length) { veil.classList.remove('show'); lastLine = -1; return; }
     if (k !== lastLine) {
       lastLine = k; veil.classList.remove('show');
-      setTimeout(() => { vline.textContent = ls[k]; veil.classList.add('show'); }, 450);
+      setTimeout(() => {
+        vline.textContent = '';
+        ls[k].split(' ').forEach((w, n) => {
+          const s = document.createElement('span'); s.className = 'w'; s.textContent = w; s.style.setProperty('--i', n);
+          vline.appendChild(s); vline.appendChild(document.createTextNode(' '));
+        });
+        veil.classList.add('show');
+      }, 700);
     }
   }
   setInterval(tick, 500);
