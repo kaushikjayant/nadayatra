@@ -1,5 +1,5 @@
 """Generates index.html (English) and hi/index.html (Hindi) from template.html."""
-import os
+import os, hashlib
 from content_en import EN
 from content_hi import HI
 from lyrics import UDAAN, NANA
@@ -10,9 +10,17 @@ tpl = open(os.path.join(HERE, "template.html"), encoding="utf8").read()
 BASE = "https://nadayatra.com/"
 
 
+def _ver():
+    h = hashlib.md5()
+    for f in ("style.css", "cosmos.js", "script.js", "player.js", "lyrics.py"):
+        h.update(open(os.path.join(HERE, f), "rb").read())
+    return h.hexdigest()[:8]
+
+
 def render(c, out):
     d = dict(c)
     d["base"] = BASE
+    d["v"] = _ver()
     d["qs"] = "".join('<li class="qa"><p class="q">%s</p><p class="qr">%s</p></li>' % q for q in c["q"])
     def block(song):
         return "".join('<p class="st">%s</p>' % "<br>".join(H.escape(l) for l in st) for st in song)

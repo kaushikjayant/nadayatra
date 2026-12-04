@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Tiro+Devanagari+Hindi:ital@0;1&family=Noto+Serif+Devanagari:wght@300;400;500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{root}}style.css">
+<link rel="stylesheet" href="{{root}}style.css?v={{v}}">
 </head>
 <body class="lang-{{lang}}">
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -123,8 +123,8 @@
 </aside>
 
 <script>window.NY={lyrOn:"{{lyr_on}}",lyrOff:"{{lyr_off}}",LYR:{{lyr_json}},tr:["{{t1}}","{{t2}}","{{t3}}"],unmute:"{{unmute}}",mute:"{{mute}}",play:"{{play}}",listenOn:"{{listen_on}}",hush:{t:"{{hush_t}}",p:"{{hush_p}}"},loud:{t:"{{loud_t}}",p:"{{loud_p}}"}};</script>
-<script src="{{root}}cosmos.js"></script>
-<script src="{{root}}script.js"></script>
-<script src="{{root}}player.js"></script>
+<script src="{{root}}cosmos.js?v={{v}}"></script>
+<script src="{{root}}script.js?v={{v}}"></script>
+<script src="{{root}}player.js?v={{v}}"></script>
 </body>
 </html>

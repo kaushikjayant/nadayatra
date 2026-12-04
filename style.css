@@ -15,7 +15,7 @@ body.lang-hi{font-family:'Noto Serif Devanagari','Jost',serif;line-height:2.05}
 .bleed.soft{opacity:.26}
 section,article{position:relative}
 
-.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:linear-gradient(rgba(5,6,15,.85),transparent)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(5,6,15,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(217,220,239,.07)}
 .logo{color:var(--gold);text-decoration:none;font-size:1.35rem;letter-spacing:.04em}
 nav{display:flex;align-items:center;gap:26px}
 nav a{color:var(--mist);text-decoration:none;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;transition:color .3s}
@@ -163,3 +163,7 @@ body.lang-hi .kicker,body.lang-hi .pole,body.lang-hi .nowl,body.lang-hi .actions
 .lbody{padding:0 2vw}
 .st{word-break:normal;overflow-wrap:break-word;text-wrap:balance}
 @media(max-width:700px){.st{font-size:1.2rem;line-height:2}.lyric-veil{padding-bottom:22vh}}
+
+section[id]{scroll-margin-top:70px}
+.lbody{display:none!important}
+.lbody.on{display:block!important}
